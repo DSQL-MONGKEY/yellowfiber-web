@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163.2819059032 163.2819059033">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #ffc800;
+        font-family: Poppins-Bold, Poppins;
+        font-size: 137.0272827148px;
+        font-weight: 700;
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <circle class="cls-2" cx="81.6409529516" cy="81.6409529516" r="81.6409529516"/>
+  <text class="cls-1" transform="translate(27.585606287 120.8202205727)"><tspan x="0" y="0">Q</tspan></text>
+</svg>
