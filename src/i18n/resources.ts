@@ -312,7 +312,7 @@ export const resources: Record<Locale, { translation: TranslationContent }> = {
           connect: "Kantor & Kontak",
         },
         addressShort:
-          "Gd. Jaya Lantai 9, Jl. M.H. Thamrin No. 12,Kel. Kebon Sirih, Kec. Menteng, Jakarta Pusat 10340, Indonesia",
+          "Gd. Jaya Lantai 9, Jl. M.H. Thamrin No. 12, Kel. Kebon Sirih, Kec. Menteng, Jakarta Pusat 10340, Indonesia",
         mapsLabel: "Google Maps",
         copyright: "© {{year}} Yellowfiber. Seluruh hak cipta dilindungi.",
         note: "Tahap ekspansi jaringan dan jadwal peluncuran terus bertumbuh di berbagai kota Indonesia. Untuk kerja sama atau pertanyaan korporat, hubungi corporate@yellowfiber.co.id.",

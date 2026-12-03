@@ -82,10 +82,7 @@ export default function FaqSection() {
             {content.faq.subtitle}
           </p>
 
-          <Accordion
-            className="faq-reveal mt-7 flex flex-col gap-3.5 sm:mt-8 sm:gap-4"
-            defaultValue={["what-is-yellowfiber"]}
-          >
+          <Accordion className="faq-reveal mt-7 flex flex-col gap-3.5 sm:mt-8 sm:gap-4">
             {content.faq.items.map((item) => (
               <AccordionItem
                 key={item.id}

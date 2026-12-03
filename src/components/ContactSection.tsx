@@ -171,14 +171,14 @@ export default function ContactSection() {
       </div>
 
       {/* Building Photo + Sweeping Bottom-Right Wave */}
-      <div className="contact-building relative mt-6 w-full lg:pointer-events-none lg:inset-y-0 lg:right-0 lg:mt-0 lg:w-[74%] xl:w-[70%] lg:absolute">
+      <div className="contact-building relative mt-6 w-full lg:pointer-events-none lg:inset-y-0 lg:right-0 lg:mt-0 lg:w-[84%] xl:w-[80%] lg:absolute">
         <div className="relative h-[300px] w-full sm:h-[420px] lg:h-full">
           <Image
             src="/assets/contact/building-contact.webp"
             alt={content.contact.buildingAlt}
             fill
             loading="lazy"
-            sizes="(max-width: 1920px) 200vw, 70vw"
+            sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 84vw, 80vw"
             className="object-cover object-[72%_bottom] lg:object-contain lg:object-right-bottom"
           />
 
@@ -194,7 +194,7 @@ export default function ContactSection() {
             alt=""
             fill
             loading="lazy"
-            sizes="(max-width: 1024px) 100vw, 74vw"
+            sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 84vw, 80vw"
             aria-hidden="true"
             className="pointer-events-none z-20 object-cover object-[72%_bottom] lg:object-contain lg:object-right-bottom"
           />
