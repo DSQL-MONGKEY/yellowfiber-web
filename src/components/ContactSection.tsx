@@ -178,7 +178,7 @@ export default function ContactSection() {
             alt={content.contact.buildingAlt}
             fill
             loading="lazy"
-            sizes="(max-width: 1024px) 100vw, 70vw"
+            sizes="(max-width: 1920px) 200vw, 70vw"
             className="object-cover object-[72%_bottom] lg:object-contain lg:object-right-bottom"
           />
 

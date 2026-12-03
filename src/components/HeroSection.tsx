@@ -107,7 +107,7 @@ export function HeroSection() {
 
       // Animate gently from visible state (exponential ease-out, never hiding content)
       gsap.from(".hero-stagger", {
-        y: 14,
+        y: 10,
         duration: 0.65,
         stagger: 0.06,
         ease: "power3.out",
@@ -115,7 +115,7 @@ export function HeroSection() {
       });
 
       gsap.from(".hero-principle", {
-        y: 12,
+        y: 10,
         duration: 0.55,
         stagger: 0.05,
         ease: "power3.out",

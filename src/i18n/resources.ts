@@ -191,7 +191,7 @@ export const resources: Record<Locale, { translation: TranslationContent }> = {
           connect: "Office & Connect",
         },
         addressShort:
-          "Gd. Jaya 9 Floor, Jl. M.H. Thamrin No. 12, Jakarta Pusat 10340, Indonesia",
+          "Gd. Jaya 9 Floor, Jl. M.H. Thamrin No. 12, Kel. Kebon Sirih, Kec. Menteng, Jakarta Pusat 10340, Indonesia",
         mapsLabel: "Google Maps",
         copyright: "© {{year}} Yellowfiber. All rights reserved.",
         note: "Service rollout, coverage cities, and launch timelines are expanding across Indonesia. For partnership or corporate inquiries, contact corporate@yellowfiber.co.id.",
@@ -312,7 +312,7 @@ export const resources: Record<Locale, { translation: TranslationContent }> = {
           connect: "Kantor & Kontak",
         },
         addressShort:
-          "Gd. Jaya Lantai 9, Jl. M.H. Thamrin No. 12, Jakarta Pusat 10340, Indonesia",
+          "Gd. Jaya Lantai 9, Jl. M.H. Thamrin No. 12,Kel. Kebon Sirih, Kec. Menteng, Jakarta Pusat 10340, Indonesia",
         mapsLabel: "Google Maps",
         copyright: "© {{year}} Yellowfiber. Seluruh hak cipta dilindungi.",
         note: "Tahap ekspansi jaringan dan jadwal peluncuran terus bertumbuh di berbagai kota Indonesia. Untuk kerja sama atau pertanyaan korporat, hubungi corporate@yellowfiber.co.id.",
