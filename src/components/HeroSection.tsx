@@ -72,23 +72,25 @@ export function HeroSection() {
     >
       {/* Top copy + ISEE Principles */}
       <div
-        className="relative z-20 mx-auto w-full max-w-[1200px] px-5 text-center sm:px-8"
+        className="relative z-30 mx-auto w-full max-w-[1200px] px-5 text-center sm:px-8"
         data-i18n-fade
       >
-        <h1 className="hero-stagger mx-auto max-w-[780px] text-balance text-[25px] font-extrabold leading-[1.16] tracking-[-0.025em] text-[#0F172A] sm:text-[38px] lg:text-[45px] xl:text-[48px]">
+        <h1 className="hero-stagger  max-w-[700px] sm:max-w-[850px] mx-auto text-[23px] font-extrabold leading-[1.16] tracking-[-0.035em] text-[#0F172A] sm:text-[38px] lg:text-[45px] xl:text-[48px] px-5 sm:px-10">
           {content.hero.headlineLine1} {content.hero.headlineLine2}
         </h1>
 
-        <p className="hero-stagger mx-auto mt-3.5 max-w-[660px] text-[13.5px] leading-[1.58] text-[#1E293B] sm:mt-4 sm:text-[16px] lg:text-[17px]">
-          {content.hero.subcopy}
-        </p>
+        <div className="mx-auto w-full sm:max-w-[750px] px-9 mt-2.5">
+            <p className="hero-stagger mx-auto text-[10.5px] leading-[1.38] text-[#1E293B] sm:mt-4 sm:text-[16px] lg:text-[17px]">
+              {content.hero.subcopy}
+            </p>
 
-        <p className="hero-stagger mx-auto mt-3 max-w-[590px] text-[13px] leading-[1.55] text-[#1E293B] sm:mt-3.5 sm:text-[15px]">
-          {content.hero.iseeIntro}{" "}
-          <strong className="font-bold text-[#0F172A]">
-            {content.hero.iseeAcronym}
-          </strong>
-        </p>
+          <p className="hero-stagger mx-auto mt-2.5 max-w-[590px] text-[11px] leading-[1.55] text-[#1E293B] sm:mt-3.5 sm:text-[15px]">
+            {content.hero.iseeIntro}{" "}
+            <strong className="font-bold text-[#0F172A]">
+              {content.hero.iseeAcronym}
+            </strong>
+          </p>
+        </div>
 
         {/* ISEE 4 Core Principles */}
         <div
