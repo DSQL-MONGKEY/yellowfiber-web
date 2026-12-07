@@ -165,6 +165,42 @@
   animation: pulse-ring 2.4s ease-out infinite;
 }
 
+/* Layered hero: match the background's object-cover crop so cutouts stay aligned */
+.hero-people-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 111%;
+  aspect-ratio: 1671 / 941;
+  transform: translateX(-50%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .hero-people-overlay {
+    width: max(100%, calc(430px * 1671 / 941));
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-people-overlay {
+    width: max(100%, calc(490px * 1671 / 941));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-people-overlay {
+    width: max(100%, calc(530px * 1671 / 941));
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-people-overlay {
+    width: max(100%, calc(580px * 1671 / 941));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulse-dot::after {
     animation: none;

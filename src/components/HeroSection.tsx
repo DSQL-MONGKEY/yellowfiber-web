@@ -182,38 +182,65 @@ export function HeroSection() {
           />
         </div>
 
-        {/* Base Hero Image */}
-        <div className="relative mx-auto w-full max-w-[1920px]">
+        {/* Layered Scenic Hero Stage */}
+        <div
+          role="img"
+          aria-label={content.hero.imageAlt}
+          className="relative mx-auto aspect-[16/10] w-full max-w-[1920px] overflow-hidden sm:aspect-auto sm:h-[430px] md:h-[490px] lg:h-[530px] xl:h-[580px]"
+        >
           <Image
-            src="/assets/hero/home-hero.png"
-            alt={content.hero.imageAlt}
-            width={1672}
-            height={941}
+            src="/assets/hero/hero-background.webp"
+            alt=""
+            fill
             priority
-            sizes="100vw"
-            className="aspect-[16/10] w-full object-cover object-bottom sm:aspect-auto sm:h-[430px] md:h-[490px] lg:h-[530px] xl:h-[580px]"
+            sizes="(max-width: 767px) 112vw, (max-width: 1023px) 114vw, 100vw"
+            className="z-0 object-cover object-bottom"
           />
 
           {/* Top white gradient feather so image merges seamlessly */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white via-white/75 to-transparent sm:h-24"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-white via-white/75 to-transparent sm:h-24"
           />
 
-          {/* Yellow & Blue sweeping ribbon masked gently around foreground portraits */}
+          {/* Yellow & Blue sweeping ribbon, now behind the human cutouts */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-[20%] z-10 overflow-hidden sm:top-[16%]"
-            style={{
-              WebkitMaskImage:
-                "radial-gradient(ellipse 14% 48% at 20% 58%, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.16) 46%, rgba(0,0,0,1) 88%), radial-gradient(ellipse 12% 46% at 83% 48%, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.16) 46%, rgba(0,0,0,1) 88%)",
-              maskImage:
-                "radial-gradient(ellipse 14% 48% at 20% 58%, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.16) 46%, rgba(0,0,0,1) 88%), radial-gradient(ellipse 12% 46% at 83% 48%, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.16) 46%, rgba(0,0,0,1) 88%)",
-              WebkitMaskComposite: "source-in",
-              maskComposite: "intersect",
-            }}
           >
             <RibbonCurve className="h-[130px] w-full sm:h-[190px] lg:h-[235px]" />
+          </div>
+
+          {/* Human cutouts above the ribbon and orbit arcs */}
+          <div className="hero-people-overlay" aria-hidden="true">
+            <div
+              className="absolute"
+              style={{ left: "0%", top: "49.1%", width: "44.64%" }}
+            >
+              <Image
+                src="/assets/hero/hero-family.webp"
+                alt=""
+                width={848}
+                height={540}
+                priority
+                sizes="(max-width: 640px) 50vw, 45vw"
+                className="h-auto w-full"
+              />
+            </div>
+            <div
+              className="absolute"
+              style={{ left: "71.1%", top: "42.08%", width: "24.54%" }}
+            >
+              <Image
+                src="/assets/hero/hero-barista.webp"
+                alt=""
+                width={456}
+                height={574}
+                priority
+                sizes="(max-width: 640px) 28vw, 25vw"
+                className="h-auto w-full"
+              />
+            </div>
           </div>
         </div>
       </div>
