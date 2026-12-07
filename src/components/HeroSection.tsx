@@ -158,7 +158,7 @@ export function HeroSection() {
         {/* Left & Right Orbit Arcs */}
         <div
           aria-hidden="true"
-          className="hero-orbit-left pointer-events-none absolute -left-8 top-[6%] z-10 w-[180px] -scale-x-100 opacity-90 sm:left-0 sm:top-[2%] sm:w-[300px] lg:w-[380px]"
+          className="hero-orbit-left pointer-events-none absolute -left-8 top-[6%] z-10 w-[180px] -scale-x-100 opacity-90 sm:left-0 sm:top-[4%] sm:w-[300px] md:top-[14%] lg:top-[18%] lg:w-[380px]"
         >
           <Image
             src="/assets/decorative/orbit-line-dot.svg"
@@ -171,7 +171,7 @@ export function HeroSection() {
 
         <div
           aria-hidden="true"
-          className="hero-orbit-right pointer-events-none absolute -right-8 top-[-4%] z-10 w-[190px] opacity-95 sm:right-0 sm:top-[-10%] sm:w-[340px] lg:w-[440px]"
+          className="hero-orbit-right pointer-events-none absolute -right-8 top-[-4%] z-10 w-[190px] opacity-95 sm:right-0 sm:top-[-6%] sm:w-[340px] md:top-[2%] lg:top-[6%] lg:w-[440px]"
         >
           <Image
             src="/assets/decorative/orbit-line-dot.svg"
@@ -200,7 +200,7 @@ export function HeroSection() {
           {/* Top white gradient feather so image merges seamlessly */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-white via-white/75 to-transparent sm:h-24"
+            className="pointer-events-none absolute inset-x-0 top-0 z-0 h-16 bg-gradient-to-b from-white via-white/75 to-transparent sm:h-24"
           />
 
           {/* Yellow & Blue sweeping ribbon, now behind the human cutouts */}
