@@ -204,7 +204,7 @@
 /* Shorter desktop viewports: raise the scene so the full illustration fits */
 @media (min-width: 1280px) and (max-height: 880px) {
   .hero-scene {
-    margin-top: -14rem;
+    margin-top: -13.75rem;
   }
 }
 

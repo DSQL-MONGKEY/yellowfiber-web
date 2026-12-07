@@ -141,7 +141,7 @@ export function HeroSection() {
 
         {/* Interactive detail callout when user clicks an ISEE principle */}
         <div
-          className={`mx-auto mt-2.5 max-w-[640px] overflow-hidden transition-all duration-300 ${
+          className={`absolute left-1/2 top-full z-40 w-full max-w-[640px] -translate-x-1/2 overflow-hidden text-center transition-all duration-300 ${
             activePrinciple ? "max-h-24 opacity-100" : "max-h-0 opacity-0"
           }`}
           aria-live="polite"
@@ -153,10 +153,13 @@ export function HeroSection() {
             </div>
           )}
         </div>
+
+        {/* Keeps the copy block height stable while the callout is open */}
+        <div className="h-2.5" aria-hidden="true" />
       </div>
 
       {/* Scenic Hero Stage */}
-      <div className="hero-scene relative z-0 mt-1 w-full select-none sm:-mt-3 md:-mt-16 lg:-mt-32 xl:-mt-48">
+      <div className="hero-scene relative z-0 mt-1 w-full select-none sm:-mt-3 md:-mt-16 lg:-mt-32 xl:-mt-46">
         {/* Left & Right Orbit Arcs */}
         <div
           aria-hidden="true"
