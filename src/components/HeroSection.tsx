@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -9,87 +9,6 @@ import { RibbonCurve } from "@/components/RibbonCurve";
 import type { PrincipleItem } from "@/i18n/resources";
 
 gsap.registerPlugin(useGSAP);
-
-interface FloatingIconSpec {
-  id: string;
-  src: string;
-  alt: string;
-  className: string;
-  width: number;
-  height: number;
-  floatY: number;
-  duration: number;
-  delay: number;
-  parallaxFactor: number;
-}
-
-const FLOATING_ICONS: FloatingIconSpec[] = [
-  {
-    id: "wifi",
-    src: "/assets/icons/wifi.png",
-    alt: "",
-    className:
-      "left-[3%] top-[36%] w-[42px] sm:left-[4%] sm:top-[22%] sm:w-[68px] lg:w-[82px]",
-    width: 337,
-    height: 329,
-    floatY: -9,
-    duration: 3.4,
-    delay: 0,
-    parallaxFactor: 14,
-  },
-  {
-    id: "router",
-    src: "/assets/icons/router.png",
-    alt: "",
-    className:
-      "left-[25%] top-[24%] w-[46px] sm:left-[28%] sm:top-[25%] sm:w-[74px] lg:w-[88px]",
-    width: 371,
-    height: 300,
-    floatY: 8,
-    duration: 4.1,
-    delay: 0.4,
-    parallaxFactor: 20,
-  },
-  {
-    id: "globe",
-    src: "/assets/icons/globe.png",
-    alt: "",
-    className:
-      "left-[46%] top-[61%] w-[40px] sm:left-[48%] sm:top-[48%] sm:w-[64px] lg:w-[76px]",
-    width: 310,
-    height: 289,
-    floatY: -7,
-    duration: 3.7,
-    delay: 0.8,
-    parallaxFactor: 16,
-  },
-  {
-    id: "signal",
-    src: "/assets/icons/signal.png",
-    alt: "",
-    className:
-      "left-[65%] top-[53%] w-[42px] sm:left-[67%] sm:top-[38%] sm:w-[68px] lg:w-[80px]",
-    width: 334,
-    height: 246,
-    floatY: 9,
-    duration: 3.9,
-    delay: 0.2,
-    parallaxFactor: 22,
-  },
-  {
-    id: "smartphone",
-    src: "/assets/icons/smartphone.png",
-    alt: "",
-    className:
-      "right-[2%] top-[22%] w-[42px] sm:right-[3%] sm:top-[12%] sm:w-[72px] lg:w-[86px]",
-    width: 352,
-    height: 364,
-    floatY: -10,
-    duration: 3.5,
-    delay: 0.6,
-    parallaxFactor: 18,
-  },
-];
 
 export function HeroSection() {
   const { content } = useLanguage();
@@ -122,19 +41,6 @@ export function HeroSection() {
         clearProps: "transform",
       });
 
-      // Gentle ambient float for the 5 connectivity icons
-      FLOATING_ICONS.forEach((icon) => {
-        gsap.to(`.float-icon-${icon.id}`, {
-          y: icon.floatY,
-          rotation: icon.floatY > 0 ? 2 : -2,
-          duration: icon.duration,
-          delay: icon.delay,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-      });
-
       // Subtle breathing motion on orbit arcs
       gsap.to(".hero-orbit-left", {
         y: -6,
@@ -154,25 +60,6 @@ export function HeroSection() {
     { scope: containerRef }
   );
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.innerWidth < 768) return;
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-
-    FLOATING_ICONS.forEach((icon) => {
-      gsap.to(`.parallax-${icon.id}`, {
-        x: nx * icon.parallaxFactor,
-        y: ny * (icon.parallaxFactor * 0.6),
-        duration: 0.7,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
-    });
-  };
-
   const activePrinciple = content.hero.principles.find(
     (p) => p.id === selectedPrinciple
   );
@@ -181,8 +68,7 @@ export function HeroSection() {
     <section
       id="home"
       ref={containerRef}
-      onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-white pt-[92px] sm:pt-[110px] lg:pt-[112px]"
+      className="relative flex min-h-screen flex-col overflow-hidden bg-white pt-[92px] sm:pt-[110px] lg:pt-[112px]"
     >
       {/* Top copy + ISEE Principles */}
       <div
@@ -268,7 +154,7 @@ export function HeroSection() {
       </div>
 
       {/* Scenic Hero Stage */}
-      <div className="hero-scene relative mt-1 w-full select-none sm:-mt-3 lg:-mt-8">
+      <div className="hero-scene relative z-0 mt-1 w-full select-none sm:-mt-3 md:-mt-16 lg:-mt-32">
         {/* Left & Right Orbit Arcs */}
         <div
           aria-hidden="true"
@@ -329,27 +215,6 @@ export function HeroSection() {
           >
             <RibbonCurve className="h-[130px] w-full sm:h-[190px] lg:h-[235px]" />
           </div>
-
-          {/* 5 Floating Connectivity Icons */}
-          {FLOATING_ICONS.map((icon) => (
-            <div
-              key={icon.id}
-              aria-hidden="true"
-              className={`pointer-events-none absolute z-20 ${icon.className}`}
-            >
-              <div className={`parallax-${icon.id}`}>
-                <div className={`float-icon-${icon.id}`}>
-                  <Image
-                    src={icon.src}
-                    alt={icon.alt}
-                    width={icon.width}
-                    height={icon.height}
-                    className="h-auto w-full drop-shadow-[0_10px_18px_rgba(10,36,113,0.16)]"
-                  />
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
