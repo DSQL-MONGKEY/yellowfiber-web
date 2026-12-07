@@ -154,7 +154,7 @@ export function HeroSection() {
       </div>
 
       {/* Scenic Hero Stage */}
-      <div className="hero-scene relative z-0 mt-1 w-full select-none sm:-mt-3 md:-mt-16 lg:-mt-32">
+      <div className="hero-scene relative z-0 mt-1 w-full select-none sm:-mt-3 md:-mt-16 lg:-mt-32 xl:-mt-48">
         {/* Left & Right Orbit Arcs */}
         <div
           aria-hidden="true"
