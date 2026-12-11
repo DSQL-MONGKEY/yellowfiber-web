@@ -158,9 +158,14 @@ export default function FaqSection() {
               className="h-auto w-full"
             />
           </div>
-          <RibbonCurve
-            flipY
-            className="h-[88px] w-full sm:h-[135px] lg:h-[175px]"
+          <Image
+            src="/assets/decorative/faq-fluid-curve.svg"
+            alt=""
+            width={1920}
+            height={492}
+            unoptimized
+            loading="lazy"
+            className="h-[88px] w-full object-fill sm:h-[135px] lg:h-[175px]"
           />
         </div>
       </div>
