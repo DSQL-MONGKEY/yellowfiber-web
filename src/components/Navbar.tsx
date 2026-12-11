@@ -75,7 +75,7 @@ export function Navbar({ activeSection, onSectionClick }: NavbarProps) {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-[74px] max-w-[1440px] items-center justify-between px-5 sm:h-[88px] sm:px-10 lg:px-16">
+      <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between px-6 sm:h-[72px] sm:px-8">
         <a
           href="#home"
           onClick={(e) => {
@@ -90,15 +90,15 @@ export function Navbar({ activeSection, onSectionClick }: NavbarProps) {
             alt="Yellowfiber"
             width={186}
             height={37}
-            priority
-            className="h-[29px] w-auto sm:h-[34px]"
+            preload
+            className="h-[27px] w-auto sm:h-[30px] lg:h-[34px]"
           />
         </a>
 
         {/* Desktop navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-8 lg:gap-11 md:flex"
+          className="hidden items-center gap-6 lg:gap-7 md:flex"
           data-i18n-fade
         >
           {navLinks.map((item) => {
@@ -112,10 +112,10 @@ export function Navbar({ activeSection, onSectionClick }: NavbarProps) {
                   scrollToSection(item.id);
                 }}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative py-1.5 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ADE6] rounded-sm ${
+                className={`relative py-1.5 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ADE6] rounded-sm ${
                   isActive
-                    ? "text-[#0F172A] font-semibold"
-                    : "text-[#0F172A]/85 hover:text-[#0A2471]"
+                    ? "text-black font-semibold"
+                    : "text-black/85 hover:text-[#0A2471]"
                 }`}
               >
                 {item.label}
@@ -132,11 +132,11 @@ export function Navbar({ activeSection, onSectionClick }: NavbarProps) {
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label="Select Language"
-              className="group inline-flex items-center gap-2 rounded-full px-2.5 py-1.5 text-[15px] font-medium text-[#0F172A] transition-colors hover:bg-slate-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ADE6] cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-2 text-[14px] font-medium text-black transition-colors hover:bg-slate-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ADE6] cursor-pointer"
             >
-              <Globe className="size-[17px] text-[#0F172A]" strokeWidth={1.8} />
+              <Globe className="size-4 text-black" strokeWidth={1.8} />
               <span>{content.nav.languageName}</span>
-              <ChevronDown className="size-4 text-[#0F172A]/80 transition-transform duration-200 group-data-[popup-open]:rotate-180" />
+              <ChevronDown className="size-4 text-black/80 transition-transform duration-200 group-data-[popup-open]:rotate-180" />
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
@@ -171,7 +171,7 @@ export function Navbar({ activeSection, onSectionClick }: NavbarProps) {
           onClick={() => setDrawerOpen(true)}
           aria-label={content.nav.openMenu}
           aria-expanded={drawerOpen}
-          className="md:hidden inline-flex size-11 items-center justify-center rounded-full bg-[#FFC800] text-[#0A2471] shadow-[0_4px_14px_rgba(255,200,0,0.35)] transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ADE6] cursor-pointer"
+          className="md:hidden inline-flex size-10 items-center justify-center rounded-full bg-[#FFC800] text-[#0A2471] shadow-[0_4px_14px_rgba(255,200,0,0.35)] transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ADE6] cursor-pointer"
         >
           <span className="flex flex-col gap-[4.5px]" aria-hidden="true">
             <span className="block h-[2.5px] w-5 rounded-full bg-[#0A2471]" />

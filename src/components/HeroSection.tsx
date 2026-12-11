@@ -1,20 +1,125 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
+import { useRef } from "react";
+import Image, { getImageProps } from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useLanguage } from "@/components/I18nProvider";
-import { RibbonCurve } from "@/components/RibbonCurve";
-import type { PrincipleItem } from "@/i18n/resources";
 
 gsap.registerPlugin(useGSAP);
+
+function HeroBackdrop() {
+  const common = { alt: "", sizes: "100vw" };
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    ...common,
+    src: "/assets/hero/hero-bg-desktop.webp",
+    width: 1672,
+    height: 941,
+    quality: 82,
+  });
+  const {
+    props: { srcSet: mobileSrcSet, ...mobileRest },
+  } = getImageProps({
+    ...common,
+    src: "/assets/hero/hero-bg-mobile.webp",
+    width: 851,
+    height: 1847,
+    quality: 82,
+  });
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10"
+    >
+      <picture>
+        <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
+        <img
+          {...mobileRest}
+          srcSet={mobileSrcSet}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-bottom"
+        />
+      </picture>
+
+      {/* Brand gradient wash that tints the interior scene */}
+      <div className="absolute inset-0 bg-[url('/assets/hero/hero-gradient-mobile.webp')] bg-cover bg-center opacity-[0.36] [mask-image:linear-gradient(to_bottom,transparent_16%,black_52%)] md:bg-[url('/assets/hero/hero-gradient.webp')] md:opacity-[0.42] md:[mask-image:none]" />
+
+      {/* Keep the copy area airy on small screens */}
+      <div className="absolute inset-x-0 top-0 h-[68%] bg-[linear-gradient(to_bottom,#ffffff_0%,#ffffff_34%,rgba(255,255,255,0.94)_46%,rgba(255,255,255,0.6)_57%,transparent_68%)] md:hidden" />
+    </div>
+  );
+}
+
+function HeroScene({ imageAlt }: { imageAlt: string }) {
+  return (
+    <div
+      role="img"
+      aria-label={imageAlt}
+      className="pointer-events-none absolute inset-0 z-10"
+    >
+      {/* Fluid ribbon */}
+      <div className="absolute inset-x-0 bottom-[19.5%] md:bottom-[15.4%]">
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            srcSet="/assets/hero/hero-curve-desktop.svg"
+          />
+          <img
+            src="/assets/hero/hero-curve-mobile.svg"
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="aspect-[497/265] h-auto w-full md:aspect-[1920/492]"
+          />
+        </picture>
+      </div>
+
+      {/* Family */}
+      <div className="absolute bottom-[14%] left-0 w-[61.3%] md:bottom-0 md:w-[49.2%]">
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            srcSet="/assets/hero/hero-family-desktop.webp"
+          />
+          <img
+            src="/assets/hero/hero-family-mobile.webp"
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="aspect-[1270/995] h-auto w-full object-contain md:aspect-[841/567]"
+          />
+        </picture>
+      </div>
+
+      {/* Barista */}
+      <div className="absolute bottom-[13%] right-0 w-[29.7%] md:bottom-[1%] md:left-[70.1%] md:right-auto md:w-[29.5%]">
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            srcSet="/assets/hero/hero-barista-desktop.webp"
+          />
+          <img
+            src="/assets/hero/hero-barista-mobile.webp"
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="aspect-[628/1029] h-auto w-full object-contain md:aspect-[513/661]"
+          />
+        </picture>
+      </div>
+    </div>
+  );
+}
 
 export function HeroSection() {
   const { content } = useLanguage();
   const containerRef = useRef<HTMLElement>(null);
-  const [selectedPrinciple, setSelectedPrinciple] =
-    useState<PrincipleItem["id"] | null>(null);
 
   useGSAP(
     () => {
@@ -24,11 +129,10 @@ export function HeroSection() {
 
       if (prefersReduced) return;
 
-      // Animate gently from visible state (exponential ease-out, never hiding content)
-      gsap.from(".hero-stagger", {
-        y: 10,
-        duration: 0.65,
-        stagger: 0.06,
+      gsap.from(".hero-reveal", {
+        y: 12,
+        duration: 0.7,
+        stagger: 0.07,
         ease: "power3.out",
         clearProps: "transform",
       });
@@ -40,214 +144,64 @@ export function HeroSection() {
         ease: "power3.out",
         clearProps: "transform",
       });
-
-      // Subtle breathing motion on orbit arcs
-      gsap.to(".hero-orbit-left", {
-        y: -6,
-        duration: 4.5,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-      gsap.to(".hero-orbit-right", {
-        y: 6,
-        duration: 5.0,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
     },
     { scope: containerRef }
-  );
-
-  const activePrinciple = content.hero.principles.find(
-    (p) => p.id === selectedPrinciple
   );
 
   return (
     <section
       id="home"
       ref={containerRef}
-      className="relative flex min-h-screen flex-col overflow-hidden bg-white pt-[92px] sm:pt-[110px] lg:pt-[112px]"
+      className="relative isolate flex min-h-[max(100svh,800px)] flex-col overflow-hidden bg-[#fbfaf6] md:min-h-[max(100svh,calc(455px+25.4vw))]"
     >
-      {/* Top copy + ISEE Principles */}
+      <HeroBackdrop />
+      <HeroScene imageAlt={content.hero.imageAlt} />
+
       <div
-        className="relative z-30 mx-auto w-full max-w-[1200px] px-5 text-center sm:px-8"
+        className="relative z-20 mx-auto w-full max-w-[1200px] px-6 pb-10 pt-[122px] text-center md:pb-16 md:pt-[92px]"
         data-i18n-fade
       >
-        <h1 className="hero-stagger  max-w-[700px] sm:max-w-[850px] mx-auto text-[23px] font-extrabold leading-[1.16] tracking-[-0.035em] text-[#0F172A] sm:text-[38px] lg:text-[45px] xl:text-[48px] px-5 sm:px-10">
-          {content.hero.headlineLine1} {content.hero.headlineLine2}
+        <h1 className="hero-reveal mx-auto max-w-[340px] text-[clamp(20px,5.65vw,22px)] font-extrabold leading-[1.18] tracking-[-0.02em] text-black sm:max-w-[460px] sm:text-[28px] md:max-w-[560px] md:text-[32px] lg:text-[34px] xl:text-[36px]">
+          <span className="block">{content.hero.headlineLine1}</span>
+          <span className="block">{content.hero.headlineLine2}</span>
         </h1>
 
-        <div className="mx-auto w-full sm:max-w-[750px] px-9 mt-2.5">
-            <p className="hero-stagger mx-auto text-[10.5px] leading-[1.38] text-[#1E293B] sm:mt-4 sm:text-[16px] lg:text-[17px]">
-              {content.hero.subcopy}
-            </p>
+        <p className="hero-reveal mx-auto mt-2 max-w-[330px] text-[10.5px] leading-[1.3] text-black sm:mt-4 sm:max-w-[430px] sm:text-[13px] sm:leading-[1.5] md:mt-3 md:max-w-[520px] md:text-[15px] md:leading-[1.35] lg:text-[16px]">
+          {content.hero.subcopy}
+        </p>
 
-          <p className="hero-stagger mx-auto mt-2.5 max-w-[590px] text-[11px] leading-[1.55] text-[#1E293B] sm:mt-3.5 sm:text-[15px]">
-            {content.hero.iseeIntro}{" "}
-            <strong className="font-bold text-[#0F172A]">
-              {content.hero.iseeAcronym}
-            </strong>
-          </p>
-        </div>
+        <p className="hero-reveal mx-auto mt-3 max-w-[330px] text-[10.5px] leading-[1.3] text-black sm:mt-3.5 sm:max-w-[440px] sm:text-[13px] sm:leading-[1.5] md:mt-3 md:max-w-[500px] md:text-[14px] md:leading-[1.4]">
+          {content.hero.iseeIntro}{" "}
+          <strong className="font-bold">{content.hero.iseeAcronym}</strong>
+        </p>
 
-        {/* ISEE 4 Core Principles */}
-        <div
-          className="mx-auto mt-5 grid max-w-[780px] grid-cols-2 gap-y-3 sm:mt-6 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-[#0A2471]/80"
+        <ul
           role="list"
           aria-label="ISEE Core Principles"
+          className="hero-reveal mx-auto mt-[26px] grid w-full max-w-[340px] grid-cols-2 gap-x-6 gap-y-9 sm:max-w-[520px] md:mt-6 md:max-w-[584px] md:grid-cols-4 md:gap-x-0 md:gap-y-0 md:divide-x md:divide-[#0A2471]/80"
         >
-          {content.hero.principles.map((item) => {
-            const isSelected = selectedPrinciple === item.id;
-            return (
-              <div
-                key={item.id}
-                role="listitem"
-                className="hero-principle flex flex-col items-center px-1.5 sm:px-3"
-              >
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSelectedPrinciple(isSelected ? null : item.id)
-                  }
-                  aria-expanded={isSelected}
-                  className={`group flex w-full flex-col items-center rounded-2xl px-2 py-2 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ADE6] ${
-                    isSelected
-                      ? "bg-[#EDF2F8]/90 shadow-[0_6px_18px_rgba(10,36,113,0.08)]"
-                      : "hover:bg-[#EDF2F8]/55"
-                  }`}
-                >
-                  <div className="mb-1.5 flex size-10 items-center justify-center transition-transform duration-300 group-hover:scale-110 sm:size-12">
-                    <Image
-                      src={item.icon}
-                      alt=""
-                      width={48}
-                      height={48}
-                      className="size-10 object-contain sm:size-12"
-                    />
-                  </div>
-                  <span className="text-[11px] font-bold tracking-[0.02em] text-[#0A2471] sm:text-[12.5px]">
-                    {item.title}
-                  </span>
-                  <span className="mt-0.5 max-w-[144px] text-[11px] leading-[1.35] text-[#0F172A]/85 sm:text-[12px]">
-                    {item.description}
-                  </span>
-                </button>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Interactive detail callout when user clicks an ISEE principle */}
-        <div
-          className={`absolute left-1/2 top-full z-40 w-full max-w-[640px] -translate-x-1/2 overflow-hidden text-center transition-all duration-300 ${
-            activePrinciple ? "max-h-24 opacity-100" : "max-h-0 opacity-0"
-          }`}
-          aria-live="polite"
-        >
-          {activePrinciple && (
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FFC800]/60 bg-[#FFFBEB] px-4 py-1.5 text-[12.5px] font-medium text-[#0A2471] shadow-sm sm:text-[13px]">
-              <span className="size-2 shrink-0 rounded-full bg-[#FFC800]" />
-              <span>{activePrinciple.detail}</span>
-            </div>
-          )}
-        </div>
-
-        {/* Keeps the copy block height stable while the callout is open */}
-        <div className="h-2.5" aria-hidden="true" />
-      </div>
-
-      {/* Scenic Hero Stage */}
-      <div className="hero-scene relative z-0 mt-1 w-full select-none sm:-mt-3 md:-mt-16 lg:-mt-32 xl:-mt-46">
-        {/* Left & Right Orbit Arcs */}
-        <div
-          aria-hidden="true"
-          className="hero-orbit-left pointer-events-none absolute -left-8 top-[6%] z-10 w-[180px] -scale-x-100 opacity-90 sm:left-0 sm:top-[4%] sm:w-[300px] md:top-[14%] lg:top-[18%] lg:w-[380px]"
-        >
-          <Image
-            src="/assets/decorative/orbit-line-dot.svg"
-            alt=""
-            width={475}
-            height={222}
-            className="h-auto w-full"
-          />
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="hero-orbit-right pointer-events-none absolute -right-8 top-[-4%] z-10 w-[190px] opacity-95 sm:right-0 sm:top-[-6%] sm:w-[340px] md:top-[2%] lg:top-[6%] lg:w-[440px]"
-        >
-          <Image
-            src="/assets/decorative/orbit-line-dot.svg"
-            alt=""
-            width={475}
-            height={222}
-            className="h-auto w-full"
-          />
-        </div>
-
-        {/* Layered Scenic Hero Stage */}
-        <div
-          role="img"
-          aria-label={content.hero.imageAlt}
-          className="relative mx-auto aspect-[16/10] w-full max-w-[1920px] overflow-hidden sm:aspect-auto sm:h-[430px] md:h-[490px] lg:h-[530px] xl:h-[580px]"
-        >
-          <Image
-            src="/assets/hero/hero-background.webp"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 767px) 112vw, (max-width: 1023px) 114vw, 100vw"
-            className="z-0 object-cover object-bottom"
-          />
-
-          {/* Top white gradient feather so image merges seamlessly */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-0 h-16 bg-gradient-to-b from-white via-white/75 to-transparent sm:h-24"
-          />
-
-          {/* Yellow & Blue sweeping ribbon, now behind the human cutouts */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-[20%] z-10 overflow-hidden sm:top-[16%]"
-          >
-            <RibbonCurve className="h-[130px] w-full sm:h-[190px] lg:h-[235px]" />
-          </div>
-
-          {/* Human cutouts above the ribbon and orbit arcs */}
-          <div className="hero-people-overlay" aria-hidden="true">
-            <div
-              className="absolute"
-              style={{ left: "0%", top: "49.1%", width: "44.64%" }}
+          {content.hero.principles.map((item) => (
+            <li
+              key={item.id}
+              className="hero-principle flex flex-col items-center md:px-3"
             >
               <Image
-                src="/assets/hero/hero-family.webp"
+                src={item.icon}
                 alt=""
-                width={848}
-                height={540}
-                priority
-                sizes="(max-width: 640px) 50vw, 45vw"
-                className="h-auto w-full"
+                width={48}
+                height={48}
+                loading="eager"
+                className="size-8 object-contain sm:size-10 md:size-10 lg:size-[42px]"
               />
-            </div>
-            <div
-              className="absolute"
-              style={{ left: "71.1%", top: "42.08%", width: "24.54%" }}
-            >
-              <Image
-                src="/assets/hero/hero-barista.webp"
-                alt=""
-                width={456}
-                height={574}
-                priority
-                sizes="(max-width: 640px) 28vw, 25vw"
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
-        </div>
+              <span className="mt-1.5 text-[11px] font-bold tracking-[0.01em] text-[#0A2471] sm:text-[13px] md:text-[14px] lg:text-[16px]">
+                {item.title}
+              </span>
+              <span className="mt-0.5 text-[10.5px] leading-[1.35] text-black sm:text-[12px] md:max-w-[110px] md:text-[12px] lg:text-[12.5px]">
+                {item.description}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

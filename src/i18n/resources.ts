@@ -140,7 +140,7 @@ export const resources: Record<Locale, { translation: TranslationContent }> = {
           },
         ],
         imageAlt:
-          "Indonesian family using a laptop at home and an SME café owner managing orders on a tablet across Jakarta's skyline.",
+          "An Indonesian family sharing a tablet on a sofa beside a small café owner brewing pour-over coffee.",
       },
       faq: {
         titleLead: "Frequently Asked ",
@@ -261,7 +261,7 @@ export const resources: Record<Locale, { translation: TranslationContent }> = {
           },
         ],
         imageAlt:
-          "Keluarga Indonesia menggunakan laptop di rumah dan pemilik kafe UKM mengelola pesanan dengan tablet berlatar cakrawala Jakarta.",
+          "Keluarga Indonesia berbagi tablet di sofa serta pemilik kafe kecil yang menyeduh kopi pour-over.",
       },
       faq: {
         titleLead: "Pertanyaan yang Sering ",
