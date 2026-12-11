@@ -149,7 +149,7 @@ export default function FaqSection() {
         className="pointer-events-none relative z-10 mt-6 w-full"
       >
         <div className="relative mx-auto w-full max-w-[1920px]">
-          <div className="absolute bottom-[52px] left-2 z-10 w-[160px] sm:bottom-[80px] sm:left-6 sm:w-[270px] lg:bottom-[104px] lg:w-[340px]">
+          <div className="absolute bottom-[80px] left-2 z-10 w-[120px] sm:bottom-[110px] sm:left-6 sm:w-[270px] lg:bottom-[208px] lg:w-[340px]">
             <Image
               src="/assets/decorative/orbit-line-dot.svg"
               alt=""
@@ -165,7 +165,7 @@ export default function FaqSection() {
             height={492}
             unoptimized
             loading="lazy"
-            className="h-[88px] w-full object-fill sm:h-[135px] lg:h-[175px]"
+            className="h-auto w-full"
           />
         </div>
       </div>
