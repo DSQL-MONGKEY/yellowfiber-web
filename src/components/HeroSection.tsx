@@ -1,118 +1,58 @@
 "use client";
 
 import { useRef } from "react";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useLanguage } from "@/components/I18nProvider";
 
 gsap.registerPlugin(useGSAP);
 
-function HeroBackdrop() {
-  const common = { alt: "", sizes: "100vw" };
-  const {
-    props: { srcSet: desktopSrcSet },
-  } = getImageProps({
-    ...common,
-    src: "/assets/hero/hero-bg-desktop.webp",
-    width: 1672,
-    height: 941,
-    quality: 82,
-  });
-  const {
-    props: { srcSet: mobileSrcSet, ...mobileRest },
-  } = getImageProps({
-    ...common,
-    src: "/assets/hero/hero-bg-mobile.webp",
-    width: 851,
-    height: 1847,
-    quality: 82,
-  });
+const DESKTOP_SRCSET = [
+  "/assets/hero/hero-desktop-1600.webp 1600w",
+  "/assets/hero/hero-desktop-2048.webp 2048w",
+  "/assets/hero/hero-desktop-3200.webp 3200w",
+].join(", ");
 
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10"
-    >
-      <picture>
-        <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
-        <img
-          {...mobileRest}
-          srcSet={mobileSrcSet}
-          alt=""
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-bottom"
-        />
-      </picture>
+const TABLET_SRCSET = [
+  "/assets/hero/hero-tablet-1200.webp 1200w",
+  "/assets/hero/hero-tablet-2048.webp 2048w",
+].join(", ");
 
-      {/* Brand gradient wash that tints the interior scene */}
-      <div className="absolute inset-0 bg-[url('/assets/hero/hero-gradient-mobile.webp')] bg-cover bg-center opacity-[0.36] [mask-image:linear-gradient(to_bottom,transparent_16%,black_52%)] md:bg-[url('/assets/hero/hero-gradient.webp')] md:opacity-[0.42] md:[mask-image:none]" />
+const MOBILE_SRCSET = [
+  "/assets/hero/hero-mobile-1200.webp 1200w",
+  "/assets/hero/hero-mobile-2048.webp 2048w",
+].join(", ");
 
-      {/* Keep the copy area airy on small screens */}
-      <div className="absolute inset-x-0 top-0 h-[68%] bg-[linear-gradient(to_bottom,#ffffff_0%,#ffffff_34%,rgba(255,255,255,0.94)_46%,rgba(255,255,255,0.6)_57%,transparent_68%)] md:hidden" />
-    </div>
-  );
-}
-
-function HeroScene({ imageAlt }: { imageAlt: string }) {
+function HeroMedia({ imageAlt }: { imageAlt: string }) {
   return (
     <div
       role="img"
       aria-label={imageAlt}
-      className="pointer-events-none absolute inset-0 z-10"
+      className="pointer-events-none absolute inset-0 -z-10"
     >
-      {/* Fluid ribbon */}
-      <div className="absolute inset-x-0 bottom-[19.5%] md:bottom-[15.4%]">
-        <picture>
-          <source
-            media="(min-width: 768px)"
-            srcSet="/assets/hero/hero-curve-desktop.svg"
-          />
-          <img
-            src="/assets/hero/hero-curve-mobile.svg"
-            alt=""
-            loading="eager"
-            decoding="async"
-            className="aspect-[497/265] h-auto w-full md:aspect-[1920/492]"
-          />
-        </picture>
-      </div>
-
-      {/* Family */}
-      <div className="absolute bottom-[14%] left-0 w-[61.3%] md:bottom-0 md:w-[49.2%]">
-        <picture>
-          <source
-            media="(min-width: 768px)"
-            srcSet="/assets/hero/hero-family-desktop.webp"
-          />
-          <img
-            src="/assets/hero/hero-family-mobile.webp"
-            alt=""
-            loading="eager"
-            decoding="async"
-            className="aspect-[1270/995] h-auto w-full object-contain md:aspect-[841/567]"
-          />
-        </picture>
-      </div>
-
-      {/* Barista */}
-      <div className="absolute bottom-[13%] right-0 w-[29.7%] md:bottom-[1%] md:left-[70.1%] md:right-auto md:w-[29.5%]">
-        <picture>
-          <source
-            media="(min-width: 768px)"
-            srcSet="/assets/hero/hero-barista-desktop.webp"
-          />
-          <img
-            src="/assets/hero/hero-barista-mobile.webp"
-            alt=""
-            loading="eager"
-            decoding="async"
-            className="aspect-[628/1029] h-auto w-full object-contain md:aspect-[513/661]"
-          />
-        </picture>
-      </div>
+      <picture>
+        <source
+          media="(min-width: 768px) and (orientation: landscape)"
+          srcSet={DESKTOP_SRCSET}
+          sizes="100vw"
+        />
+        <source
+          media="(min-width: 768px) and (orientation: portrait)"
+          srcSet={TABLET_SRCSET}
+          sizes="100vw"
+        />
+        <img
+          src="/assets/hero/hero-mobile-1200.webp"
+          srcSet={MOBILE_SRCSET}
+          sizes="100vw"
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="hero-visual absolute inset-0 h-full w-full"
+        />
+      </picture>
     </div>
   );
 }
@@ -152,10 +92,9 @@ export function HeroSection() {
     <section
       id="home"
       ref={containerRef}
-      className="relative isolate flex min-h-[max(100svh,800px)] flex-col overflow-hidden bg-[#fbfaf6] md:min-h-[max(100svh,calc(455px+25.4vw))]"
+      className="hero-shell relative isolate flex min-h-[max(100svh,800px)] flex-col overflow-hidden md:min-h-[max(100svh,700px)] xl:min-h-[max(100svh,calc(455px+25.4vw))]"
     >
-      <HeroBackdrop />
-      <HeroScene imageAlt={content.hero.imageAlt} />
+      <HeroMedia imageAlt={content.hero.imageAlt} />
 
       <div
         className="relative z-20 mx-auto w-full max-w-[1200px] px-6 pb-10 pt-[122px] text-center md:pb-16 md:pt-[92px]"
