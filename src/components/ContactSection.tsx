@@ -189,15 +189,20 @@ export default function ContactSection() {
           />
 
           {/* Contact Us bottom-right yellow & blue ribbon overlay */}
-          <Image
-            src="/assets/contact/contact-ribbon.svg"
-            alt=""
-            fill
-            loading="lazy"
-            sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 84vw, 80vw"
+          <div
             aria-hidden="true"
-            className="pointer-events-none z-20 object-cover object-[72%_bottom] lg:object-contain lg:object-right-bottom"
-          />
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 md:left-auto md:right-0 md:w-[70%] lg:w-[60%]"
+          >
+            <Image
+              src="/assets/contact/contact-fluid-curve.svg"
+              alt=""
+              width={498}
+              height={265}
+              unoptimized
+              loading="lazy"
+              className="contact-fluid-mask h-auto w-full"
+            />
+          </div>
         </div>
       </div>
     </section>
