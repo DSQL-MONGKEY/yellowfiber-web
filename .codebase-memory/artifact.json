@@ -1,0 +1,12 @@
+{
+    "schema_version": 2,
+    "commit": "9871dbee0460413d639923ae6754d9dd474edc71",
+    "indexed_at": "2026-12-13T15:45:39Z",
+    "project": "Users-dev-xyrax-workspace-ascendia-yellowfiber-web",
+    "nodes": 160,
+    "edges": 295,
+    "original_size": 3014656,
+    "compressed_size": 186302,
+    "compression_level": 9,
+    "reconcile_basis": "git-clean-head"
+}
